@@ -60,7 +60,7 @@ const svg = `
     .join("")}
 
   <text x="80" y="590" font-family="Consolas, monospace" font-size="20" fill="#6e6e73">${esc(profile.location)} · formerly Vriksha AI</text>
-  <text x="${W - 80}" y="590" text-anchor="end" font-family="Consolas, monospace" font-size="20" fill="#ffb454">parthivvarati.me ↗</text>
+  <text x="${W - 80}" y="590" text-anchor="end" font-family="Consolas, monospace" font-size="20" fill="#ffb454">parthivvarati.com ↗</text>
 </svg>`;
 
 await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(out);

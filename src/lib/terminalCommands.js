@@ -29,7 +29,7 @@ function findProject(arg) {
  * `id` is the resolved command, `cmd` is what gets typed.
  */
 export const EXPLORE_FLOW = [
-  { id: "about", cmd: "curl parthivvarati.me/whoami", label: "whoami" },
+  { id: "about", cmd: "curl parthivvarati.com/whoami", label: "whoami" },
   { id: "experience", cmd: "git log", label: "git log" },
   { id: "projects", cmd: "ls projects/", label: "ls projects/" },
   { id: "htop", cmd: "htop", label: "htop" },
@@ -42,7 +42,7 @@ export const EXPLORE_FLOW = [
 export const PANE_TABS = [
   { view: "start", cmd: "help", label: "README.md" },
   { view: "tldr", cmd: "tldr", label: "tldr" },
-  { view: "about", cmd: "curl parthivvarati.me/whoami", label: "whoami.json" },
+  { view: "about", cmd: "curl parthivvarati.com/whoami", label: "whoami.json" },
   { view: "experience", cmd: "git log", label: "git log" },
   { view: "projects", cmd: "ls projects/", label: "projects/" },
   { view: "htop", cmd: "htop", label: "htop" },
@@ -54,7 +54,7 @@ export const PANE_TABS = [
 /** Phone section bar — one tap, no typing */
 export const MOBILE_NAV = [
   { view: "tldr", cmd: "tldr", label: "⚡ 60s summary", hot: true },
-  { view: "about", cmd: "curl parthivvarati.me/whoami", label: "whoami" },
+  { view: "about", cmd: "curl parthivvarati.com/whoami", label: "whoami" },
   { view: "experience", cmd: "git log", label: "experience" },
   { view: "projects", cmd: "ls projects/", label: "projects" },
   { view: "htop", cmd: "htop", label: "htop" },
@@ -92,7 +92,7 @@ const COMPLETIONS = [
   "tldr",
   "ls",
   "help",
-  "curl parthivvarati.me/whoami",
+  "curl parthivvarati.com/whoami",
   "whoami",
   "git log",
   "ls projects/",
@@ -313,7 +313,7 @@ export function runCommand(raw) {
         view: view("start"),
         lines: [
           L("total 9", "muted"),
-          P(t("-rw-r--r--  "), c("whoami.json", "curl parthivvarati.me/whoami"), t("        who he is", "muted")),
+          P(t("-rw-r--r--  "), c("whoami.json", "curl parthivvarati.com/whoami"), t("        who he is", "muted")),
           P(t("-rw-r--r--  "), c("experience.log", "git log"), t("     roles as commits", "muted")),
           P(t("drwxr-xr-x  "), c("projects/", "ls projects/"), t("          things he shipped", "muted")),
           P(t("-rwxr-xr-x  "), c("htop", "htop"), t("               production, live-ish", "muted")),
@@ -332,7 +332,7 @@ export function runCommand(raw) {
           L("COMMANDS", "header"),
           ...[
             ["tldr", "the 60-second summary"],
-            ["curl parthivvarati.me/whoami", "profile as JSON"],
+            ["curl parthivvarati.com/whoami", "profile as JSON"],
             ["git log", "experience, one commit per role"],
             ["ls projects/", "projects · then open <name>"],
             ["htop", "the production system he runs"],
@@ -574,7 +574,7 @@ export function runCommand(raw) {
     case "git":
       return { id, lines: [L("git: only `git log` is public on this repo.", "muted")] };
     case "curl":
-      return { id, lines: [L("curl: (6) could not resolve host — try curl parthivvarati.me/whoami", "err")] };
+      return { id, lines: [L("curl: (6) could not resolve host — try curl parthivvarati.com/whoami", "err")] };
 
     default:
       return null;

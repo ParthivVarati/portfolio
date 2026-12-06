@@ -65,7 +65,7 @@ function Chips({ items, tone }) {
 
 /* ─── README / start ─── */
 const START_CARDS = [
-  { cmd: "curl parthivvarati.me/whoami", title: "whoami", note: "Profile, as an API response" },
+  { cmd: "curl parthivvarati.com/whoami", title: "whoami", note: "Profile, as an API response" },
   { cmd: "git log", title: "git log", note: "Experience — one commit per role" },
   { cmd: "ls projects/", title: "projects/", note: "Voice AI, consumer apps, sales & CRM automation" },
   { cmd: "htop", title: "htop", note: "The production system he runs" },
