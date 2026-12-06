@@ -2,10 +2,11 @@ import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   architectures,
-  certifications,
+  displayTitle,
   education,
   experience,
   infrastructure,
+  isLive,
   links,
   metrics,
   profile,
@@ -66,9 +67,9 @@ function Chips({ items, tone }) {
 const START_CARDS = [
   { cmd: "curl parthivvarati.me/whoami", title: "whoami", note: "Profile, as an API response" },
   { cmd: "git log", title: "git log", note: "Experience — one commit per role" },
-  { cmd: "ls projects/", title: "projects/", note: "Voice platforms, agents, booking engines" },
+  { cmd: "ls projects/", title: "projects/", note: "Voice AI, consumer apps, sales & CRM automation" },
   { cmd: "htop", title: "htop", note: "The production system he runs" },
-  { cmd: "arch", title: "architecture", note: "How Vriksha Voice is wired" },
+  { cmd: "arch", title: "architecture", note: "How Quiks AI Enterprise is wired" },
   { cmd: "skills --3d", title: "skills --3d", note: "The stack, on a globe" },
 ];
 
@@ -77,7 +78,7 @@ function StartView({ onType }) {
     <Stagger className="pv-view">
       <Item><Eyebrow>README.md</Eyebrow></Item>
       <Item as="h2" className="pv-hero">
-        I build the systems behind <em>AI voice agents</em> — and keep them alive in production.
+        I build <em>full-stack products</em> end to end — backend first, then the DevOps, product, front end and testing around it.
       </Item>
       <Item as="p" className="pv-lede">{profile.intro}</Item>
       <Item><Eyebrow>Run something — Char types it for you</Eyebrow></Item>
@@ -139,7 +140,7 @@ function AboutView() {
       <Item><Eyebrow>whoami.json · rendered</Eyebrow></Item>
       <Item as="h2" className="pv-name">{profile.fullName}</Item>
       <Item as="p" className="pv-role">
-        {profile.title} · <span>{profile.company}</span> · {profile.location}
+        {profile.title} · <span>{profile.companyFull}</span> · {profile.location}
       </Item>
       <Item className="pv-facts">
         {profile.facts.map((f) => (
@@ -155,16 +156,13 @@ function AboutView() {
       ))}
       <Item><Eyebrow>Focus</Eyebrow></Item>
       <Item><Chips items={profile.focus} tone="accent" /></Item>
-      <Item><Eyebrow>Education & certifications</Eyebrow></Item>
+      <Item><Eyebrow>Leadership</Eyebrow></Item>
+      <Item as="p" className="pv-prose">{profile.leadership}</Item>
+      <Item><Eyebrow>Education</Eyebrow></Item>
       <Item className="pv-list">
         {education.map((e) => (
           <p key={e.institute}>
             <b>{e.institute}</b> — {e.degree} <span>{e.period} · {e.score}</span>
-          </p>
-        ))}
-        {certifications.map((c) => (
-          <p key={c.name}>
-            {c.name} <span>{c.org} · {c.year}</span>
           </p>
         ))}
       </Item>
@@ -187,11 +185,14 @@ function ExperienceView() {
               <span>{role.period}</span>
             </p>
             <h3>{role.role}</h3>
-            <p className="pv-commit-co">{role.company} · {role.location}</p>
+            <p className="pv-commit-co">{role.companyFull || role.company} · {role.location}</p>
             <p className="pv-prose">{role.summary}</p>
             <ul className="pv-diff">
-              {role.points.map((pt) => (
-                <li key={pt.slice(0, 30)}>{pt}</li>
+              {role.bullets.map((b) => (
+                <li key={(b.label || b.text).slice(0, 30)}>
+                  {b.label && <b className="pv-lbl">{b.label}: </b>}
+                  {b.text}
+                </li>
               ))}
             </ul>
             <Chips items={role.skills} />
@@ -231,7 +232,7 @@ function ProjectsView({ onRun }) {
             onClick={() => onRun(`open ${p.slug}`)}
           >
             <span className="pv-card-top">
-              <span className={`pv-status ${p.status === "Production" ? "is-live" : ""}`}>{p.status}</span>
+              <span className={`pv-status ${isLive(p) ? "is-live" : ""}`}>{p.status}</span>
               <span className="pv-card-kind">{p.kind}</span>
             </span>
             <span className="pv-card-title">{p.title}</span>
@@ -264,10 +265,10 @@ function ProjectView({ slug, onRun }) {
         <button type="button" className="pv-back" onClick={() => onRun("ls projects/")}>← projects/</button>
       </Item>
       <Item className="pv-card-top">
-        <span className={`pv-status ${p.status === "Production" ? "is-live" : ""}`}>{p.status}</span>
+        <span className={`pv-status ${isLive(p) ? "is-live" : ""}`}>{p.status}</span>
         <span className="pv-card-kind">{p.kind} · {p.period}</span>
       </Item>
-      <Item as="h2" className="pv-name">{p.title}</Item>
+      <Item as="h2" className="pv-name">{displayTitle(p)}</Item>
       <Item as="p" className="pv-role">{p.company} · {p.role}</Item>
       <Item as="p" className="pv-lede">{p.summary}</Item>
       {stats.length > 0 && (
@@ -292,8 +293,12 @@ function ProjectView({ slug, onRun }) {
           <Item as="li" key={h}>{h}</Item>
         ))}
       </ul>
-      <Item><Eyebrow>Stack</Eyebrow></Item>
-      <Item><Chips items={p.stack} tone="accent" /></Item>
+      {p.stack.length > 0 && (
+        <>
+          <Item><Eyebrow>Stack</Eyebrow></Item>
+          <Item><Chips items={p.stack} tone="accent" /></Item>
+        </>
+      )}
       {p.architectureId && (
         <>
           <Item><Eyebrow>Architecture</Eyebrow></Item>
@@ -315,11 +320,11 @@ function HtopView() {
   return (
     <Stagger className="pv-view">
       <Item className="pv-htop-head">
-        <Eyebrow>htop · vriksha-voice</Eyebrow>
+        <Eyebrow>htop · quiks-ai-enterprise</Eyebrow>
         <span className="pv-live"><i /> production</span>
       </Item>
       <Item as="h2" className="pv-hero is-small">
-        A multi-tenant AI voice-agent platform. I'm a core contributor — from the services to the AWS infrastructure underneath.
+        Quiks AI Enterprise (formerly Vriksha Voice) — a multi-tenant AI voice-agent platform. I built core features of it, plus the AWS infrastructure underneath.
       </Item>
       <div className="pv-tiles">
         {tiles.map((m) => (
@@ -399,7 +404,7 @@ function ArchDiagram({ id }) {
 }
 
 function ArchitectureView({ id, onRun }) {
-  const arch = architectures[id] || architectures["vriksha-voice"];
+  const arch = architectures[id] || architectures["quiks-ai-enterprise"];
   return (
     <Stagger className="pv-view">
       <Item><Eyebrow>architecture/{arch.id}.md</Eyebrow></Item>
@@ -427,21 +432,17 @@ function ArchitectureView({ id, onRun }) {
 /* ─── skills.3d ─── */
 const SHORT = {
   "Data Structures and Algorithms": "DSA",
-  "Object-Oriented Programming": "OOP",
-  "Full-Stack Development": "Full-Stack",
-  "Artificial Intelligence": "AI",
-  "Information Retrieval": "Info Retrieval",
+  "Multi-Tenant Architecture": "Multi-Tenant",
   "AWS (ECS, EC2, VPC, SQS, Load Balancing)": "AWS",
-  "Razorpay APIs": "Razorpay",
 };
 
+// One entry per group in `skillGroups` (same order).
 const GROUP_STYLE = [
   { short: "Languages", color: "#ffb454" },
   { short: "CS", color: "#f78c6c" },
   { short: "Backend", color: "#7fd1b9" },
   { short: "AI / ML", color: "#c792ea" },
   { short: "Cloud", color: "#82aaff" },
-  { short: "Tools", color: "#a6accd" },
 ];
 
 function SkillsView() {

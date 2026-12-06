@@ -17,9 +17,10 @@ export const VIEW_COMMANDS = new Set([
 ]);
 
 const PROJECT_ALIASES = {
-  vriksha: "vriksha-voice",
-  voice: "vriksha-voice",
-  "vriksha-voice": "vriksha-voice",
+  vriksha: "quiks-ai-enterprise",
+  voice: "quiks-ai-enterprise",
+  "vriksha-voice": "quiks-ai-enterprise",
+  "quiks-ai-enterprise": "quiks-ai-enterprise",
   signal: "signal-box",
   "signal-box": "signal-box",
   signalbox: "signal-box",

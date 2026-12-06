@@ -7,7 +7,22 @@ import {
   projects,
   skillGroups,
   architectures,
+  displayTitle,
+  isLive,
+  slugAliases,
 } from "../data/portfolio";
+
+/** Map old / short names (e.g. `vriksha-voice`) onto the current slug. */
+const canonicalSlug = (s) => slugAliases[s] || s;
+
+/** Exact slug/id match first, then a unique-ish prefix, so `quiks-ai` doesn't open Enterprise. */
+function findProject(arg) {
+  const key = canonicalSlug(arg);
+  return (
+    projects.find((x) => x.slug === key || x.id === key) ||
+    projects.find((x) => x.slug.startsWith(key))
+  );
+}
 
 /**
  * Guided tour — Char types these one at a time.
@@ -50,14 +65,25 @@ export const MOBILE_NAV = [
 
 /** The 60-second recruiter summary — shared by the terminal and the preview */
 export const TLDR = {
-  oneLiner: `${profile.title} at ${profile.company}, building multi-tenant AI voice platforms, backend services and AWS infrastructure.`,
+  oneLiner: `${profile.title} at ${profile.companyFull} — a backend-strong full-stack engineer who takes products end to end: backend, AWS DevOps, product and UI/UX design, front end, and testing.`,
   wins: [
-    `Core contributor to Vriksha Voice — ${metrics.calls.value} calls, ${metrics.campaigns.value} campaigns, ${metrics.clients.value} business customers, ${metrics.latency.value} median voice latency.`,
-    "Designed the provider-agnostic voice layer: STT, TTS, telephony and the in-house Signal Box engine behind one interface.",
-    `Built a Thompson Sampling ROI experimentation engine and SQS-backed campaign orchestration for ${metrics.concurrent.value} concurrent calls.`,
-    "Designs, deploys and maintains the AWS stack (ECS, DynamoDB, ElastiCache, PostgreSQL, SQS) with Terraform and GitHub Actions.",
+    "Owns end-to-end engineering across the company's products: backend design and development, AWS DevOps, product and UI/UX design, front end and testing.",
+    `Built core features of Quiks AI Enterprise (formerly Vriksha Voice), a multi-tenant Java/Spring Boot platform — ${metrics.calls.value} calls, ${metrics.campaigns.value} campaigns, ${metrics.clients.value} business customers, ${metrics.latency.value} median voice latency, ${metrics.concurrent.value} concurrent calls.`,
+    "Built consumer apps (Quiks AI, Streetofy, PlotMyFarm), an AI Sales Assistant and a CRM with affiliate management; migrated MyRush from Python to Java/Spring Boot.",
+    "Designs and maintains the AWS stack (ECS, EC2, DynamoDB, ElastiCache, PostgreSQL, SQS) with Terraform and GitHub Actions.",
+    "Major contributor to Signal Box, the in-house voice engine: a dynamic audio cache, VAD and custom-variable parsing cut TTS and STT costs.",
+    "Reviews PRDs and backend designs and mentors junior engineers on Spring Boot and the team stack.",
   ],
-  projects: ["vriksha-voice", "signal-box", "myrush", "agentic-hiring"],
+  projects: [
+    "quiks-ai-enterprise",
+    "myrush",
+    "streetofy",
+    "plotmyfarm",
+    "crm-automation",
+    "sales-assistant",
+    "signal-box",
+    "quiks-ai",
+  ],
   stack: ["Java", "Spring Boot", "Python", "AWS", "Terraform", "Docker", "PostgreSQL", "RAG / LLMs"],
   previously: "AI Engineer at Nimoy AI (Sep 2025 — Mar 2026): RAG pipelines and LLM orchestration.",
 };
@@ -73,9 +99,7 @@ const COMPLETIONS = [
   ...projects.map((p) => `open ${p.slug}`),
   "htop",
   "arch",
-  "arch vriksha-voice",
-  "arch signal-box",
-  "arch myrush",
+  ...Object.keys(architectures).map((k) => `arch ${k}`),
   "skills --3d",
   "contact",
   "resume",
@@ -196,7 +220,7 @@ export function resolveCommand(raw) {
     return { id: "projects" };
   }
   if ((head === "open" || head === "cat" || head === "cd" || head === "projects") && arg) {
-    if (arg === "architecture.md") return { id: "architecture", arg: "vriksha-voice" };
+    if (arg === "architecture.md") return { id: "architecture", arg: "quiks-ai-enterprise" };
     if (arg === "contact.vcf") return { id: "contact" };
     if (arg === "skills.3d") return { id: "skills" };
     return { id: "project", arg };
@@ -206,7 +230,7 @@ export function resolveCommand(raw) {
     return { id: "htop" };
   }
   if (["arch", "architecture", "tree", "cat architecture.md"].includes(head) || key === "cat architecture.md") {
-    return { id: "architecture", arg: arg || "vriksha-voice" };
+    return { id: "architecture", arg: arg || "quiks-ai-enterprise" };
   }
   if (
     key === "skills" ||
@@ -268,13 +292,14 @@ function archAscii(id) {
 }
 
 const PROCESSES = [
-  ["campaign-engine", "SQS-backed orchestration · 100+ concurrent calls"],
-  ["provider-layer", "STT · TTS · telephony behind one interface"],
+  ["campaign-engine", "SQS orchestration · 100+ concurrent calls"],
+  ["provider-layer", "provider-agnostic STT · TTS · telephony"],
   ["signal-box", "in-house voice engine"],
-  ["rag-kb-api", "embedding-based agent grounding"],
-  ["roi-bandits", "Thompson Sampling script A/B tests"],
-  ["intent-llm", "LLM call-intent classification"],
-  ["billing-engine", "rule-based pricing · Razorpay"],
+  ["audio-cache", "LLM and TTS only on a cache miss"],
+  ["vad", "only speech reaches STT"],
+  ["rag-kb-api", "RAG knowledge-base API for agent grounding"],
+  ["roi-engine", "Thompson Sampling ROI engine"],
+  ["billing", "Razorpay billing"],
 ];
 export { PROCESSES };
 
@@ -311,7 +336,7 @@ export function runCommand(raw) {
             ["git log", "experience, one commit per role"],
             ["ls projects/", "projects · then open <name>"],
             ["htop", "the production system he runs"],
-            ["arch [vriksha-voice|signal-box|myrush]", "architecture diagrams"],
+            [`arch [${Object.keys(architectures).join("|")}]`, "architecture diagrams"],
             ["skills --3d", "stack on a 3D globe"],
             ["contact", "email · github · linkedin"],
             ["resume", "open résumé"],
@@ -352,9 +377,10 @@ export function runCommand(raw) {
           ...jsonLines({
             name: profile.fullName,
             role: profile.title,
-            company: profile.company,
+            company: profile.companyFull,
             location: profile.location,
             focus: profile.focus,
+            leadership: profile.leadership,
             education: `${education[0].degree.replace("Bachelor of Technology in", "B.Tech")} · ${education[0].institute} · ${education[0].period.replace(" — ", "–")}`,
             github: links.github,
             linkedin: links.linkedin,
@@ -366,11 +392,23 @@ export function runCommand(raw) {
       const out = [];
       experience.forEach((role, i) => {
         const refs = i === 0 ? [t(" (", "rule"), t("HEAD -> main", "cyan"), t(", ", "rule"), t("current", "yellow"), t(")", "rule")] : [];
-        out.push(P(t("* ", "accent"), t(shortHash(role.id), "yellow"), ...refs, t(`  ${role.company} — ${role.role}`, "title")));
+        out.push(P(t("* ", "accent"), t(shortHash(role.id), "yellow"), ...refs, t(`  ${role.companyFull || role.company} — ${role.role}`, "title")));
         out.push(L(`|  ${role.period} · ${role.location}`, "muted"));
         out.push(L(`|  ${role.summary}`, "text"));
-        role.points.slice(0, 2).forEach((pt) => out.push(P(t("|  ", "rule"), t("+ ", "success"), t(pt, "bullet"))));
-        if (role.points.length > 2) out.push(L(`|  … ${role.points.length - 2} more in preview`, "muted"));
+        // Every resume label, one line each. The full bullets are in the preview pane.
+        role.bullets.forEach((b) =>
+          out.push(
+            P(
+              t("|  ", "rule"),
+              t("+ ", "success"),
+              ...(b.label ? [t(`${b.label}: `, "cyan")] : []),
+              t(b.short, "bullet"),
+            ),
+          ),
+        );
+        if (role.bullets.some((b) => b.short !== b.text)) {
+          out.push(L("|  full bullets in the preview pane", "muted"));
+        }
         out.push(L("|", "rule"));
       });
       education.forEach((ed) => {
@@ -386,7 +424,7 @@ export function runCommand(raw) {
           t(p.featured ? "drwxr-xr-x  " : "-rw-r--r--  ", "muted"),
           c(p.slug + (p.featured ? "/" : ""), `open ${p.slug}`),
           t(" ".repeat(Math.max(1, 22 - p.slug.length - (p.featured ? 1 : 0)))),
-          t(`${p.status === "Production" ? "●" : "○"} ${p.status}`, p.status === "Production" ? "success" : "muted"),
+          t(`${isLive(p) ? "●" : "○"} ${p.status}`, isLive(p) ? "success" : "muted"),
         ),
       );
       return {
@@ -397,23 +435,23 @@ export function runCommand(raw) {
     }
 
     case "project": {
-      const p = projects.find((x) => x.slug === arg || x.id === arg || x.slug.startsWith(arg));
+      const p = findProject(arg);
       if (!p) {
         return {
           id: "unknown",
           lines: [
             L(`open: no such project: ${arg}`, "err"),
-            P(t("try: ", "muted"), ...featuredProjects().flatMap((x, i) => [c(x.slug, `open ${x.slug}`), t(i < 4 ? " · " : "", "muted")])),
+            P(t("try: ", "muted"), ...featuredProjects().flatMap((x, i, all) => [c(x.slug, `open ${x.slug}`), t(i < all.length - 1 ? " · " : "", "muted")])),
           ],
         };
       }
       const out = [
         L(`==> ${p.slug}`, "brew"),
-        L(`${p.title}`, "title"),
+        L(displayTitle(p), "title"),
         L(`${p.status} · ${p.period} · ${p.company} · ${p.role}`, "cyan"),
         L(p.summary, "text"),
         ...p.highlights.map((h) => P(t("  ▸ ", "accent"), t(h, "bullet"))),
-        P(t("stack  ", "label-inline"), t(p.stack.join(" · "), "yellow")),
+        ...(p.stack.length ? [P(t("stack  ", "label-inline"), t(p.stack.join(" · "), "yellow"))] : []),
       ];
       if (p.architectureId) out.push(P(t("arch   ", "label-inline"), c(`arch ${p.architectureId}`, `arch ${p.architectureId}`)));
       if (p.href) out.push(P(t("link   ", "label-inline"), a(p.href, p.href)));
@@ -426,7 +464,7 @@ export function runCommand(raw) {
         id,
         view: view("htop"),
         lines: [
-          P(t("vriksha-voice", "title"), t(" · ", "muted"), t("production", "success"), t(" · multi-tenant · AWS", "muted")),
+          P(t("quiks-ai-enterprise", "title"), t(" · ", "muted"), t("production", "success"), t(" · multi-tenant · AWS", "muted")),
           P(
             t("calls ", "muted"), t(m.calls.value, "accent"),
             t("   campaigns ", "muted"), t(m.campaigns.value, "accent"),
@@ -444,7 +482,8 @@ export function runCommand(raw) {
     }
 
     case "architecture": {
-      const archId = architectures[arg] ? arg : Object.keys(architectures).find((k) => k.startsWith(arg));
+      const key = canonicalSlug(arg);
+      const archId = architectures[key] ? key : Object.keys(architectures).find((k) => k.startsWith(key));
       if (!archId) {
         return {
           id: "unknown",
@@ -464,7 +503,7 @@ export function runCommand(raw) {
           blank(),
           ...archAscii(archId),
           blank(),
-          P(t("other: ", "muted"), ...Object.keys(architectures).filter((k) => k !== archId).flatMap((k, i) => [c(`arch ${k}`, `arch ${k}`), t(i === 0 ? " · " : "", "muted")])),
+          P(t("other: ", "muted"), ...Object.keys(architectures).filter((k) => k !== archId).flatMap((k, i, all) => [c(`arch ${k}`, `arch ${k}`), t(i < all.length - 1 ? " · " : "", "muted")])),
         ],
       };
     }
@@ -486,7 +525,7 @@ export function runCommand(raw) {
         lines: [
           L("BEGIN:VCARD", "muted"),
           P(t("  FN        ", "muted"), t(profile.fullName, "title")),
-          P(t("  TITLE     ", "muted"), t(`${profile.title} · ${profile.company}`)),
+          P(t("  TITLE     ", "muted"), t(`${profile.title} · ${profile.companyFull}`)),
           P(t("  EMAIL     ", "muted"), a(links.email, links.emailHref)),
           P(t("  GITHUB    ", "muted"), a(links.github.replace("https://", ""), links.github)),
           P(t("  LINKEDIN  ", "muted"), a(links.linkedin.replace("https://www.", ""), links.linkedin)),

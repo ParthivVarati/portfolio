@@ -47,7 +47,7 @@ const svg = `
 
   <text x="76" y="250" font-family="Segoe UI, Arial" font-weight="700" font-size="96" letter-spacing="-3" fill="url(#name)">${esc(profile.name)}</text>
   <text x="80" y="310" font-family="Segoe UI, Arial" font-weight="600" font-size="32" fill="#ffb454">${esc(profile.title)} · ${esc(profile.company)}</text>
-  <text x="80" y="356" font-family="Segoe UI, Arial" font-size="24" fill="#8e8e93">AI voice platforms · Backend &amp; distributed systems · AWS</text>
+  <text x="80" y="356" font-family="Segoe UI, Arial" font-size="24" fill="#8e8e93">${esc(profile.focusLine)}</text>
 
   ${stats
     .map((m, i) => {
@@ -59,7 +59,7 @@ const svg = `
     })
     .join("")}
 
-  <text x="80" y="590" font-family="Consolas, monospace" font-size="20" fill="#6e6e73">${esc(profile.location)}</text>
+  <text x="80" y="590" font-family="Consolas, monospace" font-size="20" fill="#6e6e73">${esc(profile.location)} · formerly Vriksha AI</text>
   <text x="${W - 80}" y="590" text-anchor="end" font-family="Consolas, monospace" font-size="20" fill="#ffb454">parthivvarati.me ↗</text>
 </svg>`;
 
