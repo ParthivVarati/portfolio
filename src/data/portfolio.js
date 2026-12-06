@@ -59,7 +59,7 @@ export const links = {
   github: "https://github.com/ParthivVarati",
   linkedin: "https://www.linkedin.com/in/naga-parthiv/",
   leetcode: "https://leetcode.com/u/parthiv_22/",
-  website: "https://parthivvarati.me",
+  website: "https://parthivvarati.com",
   resume:
     "https://drive.google.com/file/d/10q0jmwfQcPFII_a0kLAADey9u8H_Vlct/view?usp=sharing",
 };
