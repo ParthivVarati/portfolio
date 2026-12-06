@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Naga Parthiv — Software Engineer (SDE-1) at Vriksha AI</title>
+    <title>Naga Parthiv — Full-Stack Engineer at VectorSpur AI</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="Naga Parthiv — SDE-1 at Vriksha AI. Multi-tenant AI voice platforms, backend systems and AWS infrastructure: 200k+ calls, 500+ campaigns, 400 ms median voice latency."
+      content="Backend-strong full-stack engineer (SDE-1) at VectorSpur AI (formerly Vriksha AI). Owns products end to end — backend, AWS DevOps, product and UI/UX, front end, testing. 200k+ calls · 500+ campaigns · 400 ms median voice latency."
     />
     <meta name="theme-color" content="#0c0c0e" />
     <meta name="color-scheme" content="dark" />
@@ -17,30 +17,78 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Naga Parthiv" />
     <meta property="og:url" content="https://parthivvarati.me/" />
-    <meta property="og:title" content="Naga Parthiv — Software Engineer (SDE-1) at Vriksha AI" />
+    <meta property="og:title" content="Naga Parthiv — Full-Stack Engineer at VectorSpur AI" />
     <meta
       property="og:description"
-      content="AI voice platforms, backend systems and AWS. 200k+ calls · 500+ campaigns · 400 ms median voice latency. Explore it in a terminal."
+      content="Backend-strong full-stack engineer at VectorSpur AI (formerly Vriksha AI): backend, AWS DevOps, product and UI/UX, front end and testing. 200k+ calls · 500+ campaigns · 400 ms median voice latency. Explore it in a terminal."
     />
-    <meta property="og:image" content="https://parthivvarati.me/og.png" />
+    <!-- ?v=2 nudges link-preview caches to fetch the regenerated image -->
+    <meta property="og:image" content="https://parthivvarati.me/og.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Naga Parthiv — SDE-1 at Vriksha AI, with key metrics" />
+    <meta property="og:image:alt" content="Naga Parthiv — SDE-1 at VectorSpur AI (formerly Vriksha AI), with key metrics" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Naga Parthiv — Software Engineer (SDE-1) at Vriksha AI" />
-    <meta name="twitter:description" content="AI voice platforms, backend systems and AWS. Explore it in a terminal." />
-    <meta name="twitter:image" content="https://parthivvarati.me/og.png" />
+    <meta name="twitter:title" content="Naga Parthiv — Full-Stack Engineer at VectorSpur AI" />
+    <meta name="twitter:description" content="Backend-strong full-stack engineer at VectorSpur AI (formerly Vriksha AI) — backend, AWS DevOps, product, front end and testing. Explore it in a terminal." />
+    <meta name="twitter:image" content="https://parthivvarati.me/og.png?v=2" />
     <link rel="canonical" href="https://parthivvarati.me/" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!--JSON_LD-->
+
     <style>
       /* Paint dark immediately — no white flash before JS loads */
       html, body { margin: 0; background: #0c0c0e; }
+
+      /* Skip link: hidden until a keyboard user tabs to it */
+      .skip-link {
+        position: absolute; left: 8px; top: -64px; z-index: 100000;
+        padding: 8px 14px; border-radius: 6px;
+        background: #ffb454; color: #0c0c0e; font: 600 14px/1.2 system-ui, sans-serif;
+        text-decoration: none;
+      }
+      .skip-link:focus { top: 8px; }
+
+      /* Plain-text version: visually hidden, but still in the DOM for crawlers and
+         screen readers. The skip link (#plain-text) shows it full-screen with no JS. */
+      #plain-text {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      #plain-text:target {
+        position: fixed; inset: 0; width: auto; height: auto; overflow: auto;
+        clip: auto; white-space: normal; z-index: 99999;
+        background: #0c0c0e; color: #e8e8ed; padding: 32px 20px 64px;
+        font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      #plain-text .plain-inner { max-width: 760px; margin: 0 auto; }
+      #plain-text a { color: #ffb454; }
+      #plain-text h2 { margin-top: 2em; border-bottom: 1px solid #2c2c2e; padding-bottom: 6px; }
     </style>
+    <noscript>
+      <style>
+        /* No JavaScript: show the plain-text version as the page */
+        .skip-link { display: none; }
+        #plain-text {
+          position: static; width: auto; height: auto; overflow: visible;
+          clip: auto; white-space: normal; background: #0c0c0e; color: #e8e8ed;
+          padding: 32px 20px 64px; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        #plain-text .plain-back { display: none; }
+      </style>
+    </noscript>
   </head>
   <body>
+    <a class="skip-link" href="#plain-text">Skip the terminal — read the plain-text version</a>
     <div id="root"></div>
+    <noscript>
+      <p style="color:#e8e8ed;font:14px system-ui;padding:16px 20px;margin:0;background:#1c1c1e">
+        This portfolio is an interactive terminal and needs JavaScript. The plain-text version is below.
+      </p>
+    </noscript>
+    <!--PLAIN_TEXT-->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

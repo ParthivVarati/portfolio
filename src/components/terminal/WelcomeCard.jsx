@@ -16,9 +16,9 @@ const ART = Array.from({ length: 6 }, (_, row) =>
 ).join("\n");
 
 const INFO = [
-  ["Role", `SDE-1 · ${profile.company}`],
+  ["Role", `SDE-1 · ${profile.companyFull}`],
   ["Location", profile.location],
-  ["Focus", "Voice AI · Backend · RAG · AWS"],
+  ["Focus", profile.focusLine],
   ["Stack", "Java · Spring Boot · Python · Terraform"],
   ["Education", `B.Tech CSE · ${education[0].institute.split(" ")[0]} '25`],
 ];
@@ -44,7 +44,7 @@ export default function WelcomeCard({ onRun }) {
           <p className="welcome-id">
             <span className="t-user">{profile.handle}</span>
             <span className="t-at">@</span>
-            <span className="t-host">vriksha-ai</span>
+            <span className="t-host">vectorspur-ai</span>
           </p>
           <p className="welcome-rule" aria-hidden="true">──────────────────</p>
           <h1 className="sr-only">{profile.fullName} — {profile.title}</h1>

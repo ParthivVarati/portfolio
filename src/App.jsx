@@ -26,7 +26,7 @@ const contact = {
   github: "https://github.com/ParthivVarati",
   linkedin: "https://www.linkedin.com/in/naga-parthiv/",
   resume:
-    "https://drive.google.com/file/d/1N8_VzH1kNRCk4k6jAwDQTbfrVsSsgIVp/view?usp=sharing",
+    "https://drive.google.com/file/d/10q0jmwfQcPFII_a0kLAADey9u8H_Vlct/view?usp=sharing",
 };
 
 const disciplines = [
@@ -127,7 +127,7 @@ const journey = [
   {
     date: "NOW",
     role: "SDE-1",
-    place: "vriksha.ai",
+    place: "VectorSpur AI",
     location: "Bengaluru · On-site",
     note: "Building across product and systems.",
   },
@@ -340,7 +340,7 @@ function Hero() {
           >
             <p className="hero-lead">I build across the layers that turn an idea into <em>working software.</em></p>
             <p className="hero-detail">
-              Currently SDE-1 at <strong>vriksha.ai</strong> in Bengaluru. Previously building AI systems at <strong>nimoy.ai</strong>.
+              Currently SDE-1 at <strong>VectorSpur AI</strong> in Bengaluru. Previously building AI systems at <strong>nimoy.ai</strong>.
             </p>
             <div className="hero-links">
               <a className="primary-link" href="#play">Build something with me <ArrowDown size={16} /></a>

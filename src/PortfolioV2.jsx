@@ -25,7 +25,7 @@ const contact = {
   email: "mailto:parthivvarati@gmail.com",
   github: "https://github.com/ParthivVarati",
   linkedin: "https://www.linkedin.com/in/naga-parthiv/",
-  resume: "https://drive.google.com/file/d/1N8_VzH1kNRCk4k6jAwDQTbfrVsSsgIVp/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/10q0jmwfQcPFII_a0kLAADey9u8H_Vlct/view?usp=sharing",
 };
 
 const trades = [
@@ -106,7 +106,7 @@ const projects = [
 ];
 
 const career = [
-  { date: "APR 2026 — NOW", role: "SDE-1", company: "vriksha.ai", place: "Bengaluru · On-site", note: "Building across product and systems.", mark: "V" },
+  { date: "APR 2026 — NOW", role: "SDE-1", company: "VectorSpur AI", place: "Bengaluru · On-site", note: "Building across product and systems.", mark: "V" },
   { date: "SEP 2025 — MAR 2026", role: "AI Engineer", company: "nimoy.ai", place: "Gurugram · Remote", note: "Agents, memory, vision and async pipelines.", mark: "N" },
   { date: "JUN — JUL 2024", role: "Intern", company: "Exponential AI", place: "India", note: "Testing, annotation and output quality.", mark: "E" },
 ];
@@ -240,7 +240,7 @@ function Hero() {
             I FOLLOW<br />QUESTIONS<br /><em>until they work.</em>
           </motion.h1>
           <motion.div className="pw-hero-note" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>
-            <p>SDE-1 at <strong>vriksha.ai</strong>. Previously an AI Engineer at <strong>nimoy.ai</strong>.</p>
+            <p>SDE-1 at <strong>VectorSpur AI</strong>. Previously an AI Engineer at <strong>nimoy.ai</strong>.</p>
             <p>I move between code, AI, vision and systems—because useful products rarely stay inside one box.</p>
           </motion.div>
           <motion.div className="pw-hero-actions" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .65 }}>

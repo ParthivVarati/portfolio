@@ -23,7 +23,7 @@ const links = {
   email: "mailto:parthivvarati@gmail.com",
   github: "https://github.com/ParthivVarati",
   linkedin: "https://www.linkedin.com/in/naga-parthiv/",
-  resume: "https://drive.google.com/file/d/1N8_VzH1kNRCk4k6jAwDQTbfrVsSsgIVp/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/10q0jmwfQcPFII_a0kLAADey9u8H_Vlct/view?usp=sharing",
 };
 
 const storyChapters = [
@@ -111,7 +111,7 @@ const experience = [
   {
     period: "APR 2026 — PRESENT",
     role: "SDE-1",
-    company: "vriksha.ai",
+    company: "VectorSpur AI",
     place: "Bengaluru · On-site",
     note: "Building across product and software systems.",
   },
@@ -266,7 +266,7 @@ function Hero() {
           transition={{ duration: 0.68, delay: 0.42 }}
         >
           <p>
-            I’m Parthiv, an SDE-1 at <strong>vriksha.ai</strong> in Bengaluru. I started with models,
+            I’m Parthiv, an SDE-1 at <strong>VectorSpur AI</strong> in Bengaluru. I started with models,
             stayed for the systems, and now build wherever the product needs me.
           </p>
           <div className="mn-hero-links">

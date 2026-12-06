@@ -22,7 +22,7 @@ const contact = {
   email: "mailto:parthivvarati@gmail.com",
   github: "https://github.com/ParthivVarati",
   linkedin: "https://www.linkedin.com/in/naga-parthiv/",
-  resume: "https://drive.google.com/file/d/1N8_VzH1kNRCk4k6jAwDQTbfrVsSsgIVp/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/10q0jmwfQcPFII_a0kLAADey9u8H_Vlct/view?usp=sharing",
 };
 
 const projects = [
@@ -65,7 +65,7 @@ const projects = [
 ];
 
 const career = [
-  ["APR 2026 — PRESENT", "SDE-1", "vriksha.ai", "Bengaluru · On-site"],
+  ["APR 2026 — PRESENT", "SDE-1", "VectorSpur AI", "Bengaluru · On-site"],
   ["SEP 2025 — MAR 2026", "AI Engineer", "nimoy.ai", "Gurugram · Remote"],
   ["JUN — JUL 2024", "Intern", "Exponential AI", "India"],
 ];
@@ -210,7 +210,7 @@ function Hero() {
           </motion.h1>
           <motion.span className="gr-wave" initial={{ opacity: 0, rotate: -15 }} animate={{ opacity: 1, rotate: 0 }} transition={{ delay: 0.38 }}>👋</motion.span>
           <motion.div className="gr-intro" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34 }}>
-            <p>A software engineer in Bengaluru, currently working as <strong>SDE-1 at vriksha.ai</strong>.</p>
+            <p>A software engineer in Bengaluru, currently working as <strong>SDE-1 at VectorSpur AI</strong>.</p>
             <p>Previously an <strong>AI Engineer at nimoy.ai</strong>, building with agents, memory, vision and backend systems. I like moving across layers until the whole product works.</p>
           </motion.div>
           <motion.div className="gr-hero-actions" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
@@ -242,7 +242,7 @@ function AboutView({ view }) {
         <li><span>2021—2025</span><p>Studied computer science at GITAM and kept following the layer underneath.</p></li>
         <li><span>2024</span><p>Built with data, testing and computer vision.</p></li>
         <li><span>2025</span><p>Worked as an AI Engineer across agents, memory and production pipelines.</p></li>
-        <li><span>NOW</span><p>SDE-1 at vriksha.ai, closer to the whole product.</p></li>
+        <li><span>NOW</span><p>SDE-1 at VectorSpur AI, closer to the whole product.</p></li>
       </ol>
     );
   }
@@ -407,7 +407,7 @@ function OneGoodTurn() {
             <i /><span>DRAG</span><b />
           </div>
           <div className="gr-ticket" aria-hidden={progress < 100}>
-            <small>CURRENT OUTPUT</small><strong>SOFTWARE ENGINEER</strong><span>SDE-1 · VRIKSHA.AI</span>
+            <small>CURRENT OUTPUT</small><strong>SOFTWARE ENGINEER</strong><span>SDE-1 · VECTORSPUR AI</span>
           </div>
         </Reveal>
         <div className="gr-machine-caption" aria-live="polite">

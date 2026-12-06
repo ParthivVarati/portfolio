@@ -451,7 +451,7 @@ export function HelpView({ onRun }) {
       <div className="sys-grid cards sys-section">
         {[
           ["about", "Who I am and how I work"],
-          ["experience", "vriksha.ai, nimoy.ai, internship"],
+          ["experience", "VectorSpur AI, nimoy.ai, internship"],
           ["projects", "Voice, booking, earlier work"],
           ["systems", "AWS, Terraform, company products"],
           ["architecture", "Interactive diagrams"],
