@@ -61,7 +61,7 @@ export const links = {
   leetcode: "https://leetcode.com/u/parthiv_22/",
   website: "https://parthivvarati.com",
   resume:
-    "https://drive.google.com/file/d/10q0jmwfQcPFII_a0kLAADey9u8H_Vlct/view?usp=sharing",
+    "https://drive.google.com/file/d/1U6IRiJ49v3vNQZiEBBNErrJlCsEk0FfY/view?usp=sharing",
 };
 
 export const metrics = {
@@ -305,7 +305,7 @@ const allProjects = [
       "Custom-variable parsing in the LLM-to-TTS flow",
       "Together these cut TTS and STT costs",
     ],
-    stack: ["STT", "LLM", "TTS", "VAD", "Java"],
+    stack: ["STT", "LLM", "TTS", "VAD"],
     metricIds: [],
     architectureId: "signal-box",
   },
