@@ -116,7 +116,7 @@ export default function Hero() {
             Get in touch <ArrowDownRight className="h-4 w-4" />
           </button>
           <a
-            href="https://drive.google.com/file/d/10q0jmwfQcPFII_a0kLAADey9u8H_Vlct/view?usp=sharing"
+            href="https://drive.google.com/file/d/1U6IRiJ49v3vNQZiEBBNErrJlCsEk0FfY/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline"

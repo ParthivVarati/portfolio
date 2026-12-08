@@ -26,7 +26,7 @@ const contact = {
   github: "https://github.com/ParthivVarati",
   linkedin: "https://www.linkedin.com/in/naga-parthiv/",
   resume:
-    "https://drive.google.com/file/d/10q0jmwfQcPFII_a0kLAADey9u8H_Vlct/view?usp=sharing",
+    "https://drive.google.com/file/d/1U6IRiJ49v3vNQZiEBBNErrJlCsEk0FfY/view?usp=sharing",
 };
 
 const disciplines = [
